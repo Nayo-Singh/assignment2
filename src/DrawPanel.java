@@ -9,13 +9,10 @@ import java.util.*;
 
 public class DrawPanel extends JPanel {
     private Map<String, BufferedImage> carImages = new HashMap<>();
-    private ArrayList<Car> cars = new ArrayList<>();
+    private CarModel model;
 
-    void setCars(ArrayList<Car> cars) {
-        this.cars = cars;
-    }
-
-    public DrawPanel(int x, int y) {
+    public DrawPanel(int x, int y, CarModel model) {
+        this.model = model;
         this.setDoubleBuffered(true);
         this.setPreferredSize(new Dimension(x, y));
         this.setBackground(Color.green);
@@ -39,7 +36,7 @@ public class DrawPanel extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        for (Car car : cars) {
+        for (Car car : model.getCars()) {
             g.drawImage(imageFor(car), car.getX(), car.getY(), null);
         }
     }
