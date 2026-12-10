@@ -52,7 +52,7 @@ public class CarController {
             car = new Saab95();
         }
 
-        model.addCar(car);
+        model.addCarAtRandomPosition(car);
     }
 
     public void removeCar() {

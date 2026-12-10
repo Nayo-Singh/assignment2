@@ -30,6 +30,13 @@ public class CarModel {
         return true;
     }
 
+    public boolean addCarAtRandomPosition(Car car) {
+        int x = (int) (Math.random() * (width - CAR_WIDTH + 1));
+        int y = (int) (Math.random() * (height - CAR_HEIGHT + 1));
+        car.setPosition(x, y);
+        return addCar(car);
+    }
+
     public void removeCar() {
         if (!cars.isEmpty()) {
             cars.removeLast();
