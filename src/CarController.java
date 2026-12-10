@@ -42,4 +42,26 @@ public class CarController {
     public void turboOff() {
         model.turboOffAll();
     }
+
+
+    public void addRandomCar() {
+        Car car;
+
+        if (Math.random() < 0.5) {
+            car = new Volvo240();
+        } else {
+            car = new Saab95();
+        }
+
+        int position = model.getCars().size();
+
+        car.setPosition((position % 4) * 120, (position / 4) * 70);
+
+        model.addCar(car);
+    }
+
+    public void removeCar() {
+        model.removeCar();
+    }
+
 }

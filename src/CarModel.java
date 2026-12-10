@@ -18,9 +18,24 @@ public class CarModel {
         this.height = height;
     }
 
-    public void addCar(Car car) {
+
+    private static final int MAX_CARS = 10;
+
+    public boolean addCar(Car car) {
+        if (cars.size() >= MAX_CARS || car == null) {
+            return false;
+        }
+
         cars.add(car);
+        return true;
     }
+
+    public void removeCar() {
+        if (!cars.isEmpty()) {
+            cars.remove(cars.size() - 1);
+        }
+    }
+
 
     // Read-only list of the cars
     public List<Car> getCars() {

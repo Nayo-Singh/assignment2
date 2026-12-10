@@ -36,6 +36,9 @@ public class CarView {
     private JButton startButton = new JButton("Start all cars");
     private JButton stopButton = new JButton("Stop all cars");
 
+    private JButton addCarButton = new JButton("Add car");
+    private JButton removeCarButton = new JButton("Remove car");
+
     // Constructor
     public CarView(String frameName, CarController controller, DrawPanel drawPanel) {
         this.controller = controller;
