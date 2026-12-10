@@ -78,6 +78,8 @@ public class CarView {
         controlPanel.add(turboOffButton, 3);
         controlPanel.add(leftButton, 4);
         controlPanel.add(rightButton, 5);
+        controlPanel.add(addCarButton, 6);
+        controlPanel.add(removeCarButton, 7);
         controlPanel.setPreferredSize(new Dimension((X / 2) + 4, 200));
         frame.add(controlPanel);
         controlPanel.setBackground(Color.CYAN);
@@ -102,6 +104,8 @@ public class CarView {
         turboOffButton.addActionListener(e -> controller.turboOff());
         startButton.addActionListener(e -> controller.startAll());
         stopButton.addActionListener(e -> controller.stopAll());
+        addCarButton.addActionListener(e -> controller.addRandomCar());
+        removeCarButton.addActionListener(e -> controller.removeCar());
 
         // Make the panel layout more compact
         frame.pack();
