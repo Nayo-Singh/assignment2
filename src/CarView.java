@@ -28,10 +28,10 @@ public class CarView {
 
     private JButton gasButton = new JButton("Gas");
     private JButton brakeButton = new JButton("Brake");
-    private JButton leftButton = new JButton("← Turn left ←");
-    private JButton rightButton = new JButton("→ Turn right →");
-    private JButton turboOnButton = new JButton("Saab Turbo on");
-    private JButton turboOffButton = new JButton("Saab Turbo off");
+    private JButton leftButton = new JButton("← Left ←");
+    private JButton rightButton = new JButton("→ Right →");
+    private JButton turboOnButton = new JButton("Turbo on");
+    private JButton turboOffButton = new JButton("Turbo off");
 
     private JButton startButton = new JButton("Start all cars");
     private JButton stopButton = new JButton("Stop all cars");
@@ -73,8 +73,8 @@ public class CarView {
         controlPanel.setLayout(new GridLayout(2, 4));
 
         controlPanel.add(gasButton, 0);
-        controlPanel.add(turboOnButton, 1);
-        controlPanel.add(brakeButton, 2);
+        controlPanel.add(brakeButton, 1);
+        controlPanel.add(turboOnButton, 2);
         controlPanel.add(turboOffButton, 3);
         controlPanel.add(leftButton, 4);
         controlPanel.add(rightButton, 5);
