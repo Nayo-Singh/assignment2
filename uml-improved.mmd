@@ -1,0 +1,112 @@
+classDiagram
+    class Movable {
+        <<interface>>
+        +move()
+        +turnLeft()
+        +turnRight()
+    }
+    class Turbo {
+        <<interface>>
+        +setTurboOn()
+        +setTurboOff()
+    }
+    class Car {
+        <<abstract>>
+        -x, y, direction
+        -currentSpeed
+        +getName()*
+        #speedFactor()*
+        -checkInterval(number)
+        +gas(amount)
+        +brake(amount)
+        +getX()
+        +getY()
+        +getCurrentSpeed()
+        #getEnginePower()
+        +getColor()
+        +getNrDoors()
+        +move()
+        +setPosition(x, y)
+        +stopEngine()
+        +startEngine()
+        +turnLeft()
+        +turnRight()
+    }
+    class Saab95 {
+        -turboOn
+        +getName()
+        +setTurboOn()
+        +setTurboOff()
+        #speedFactor()
+    }
+    class Volvo240 {
+        +getName()
+        #speedFactor()
+    }
+    class CarModel {
+        -width, height
+        +addCar(car)
+        +getCars()
+        +simulate()
+        +gasAll(amount)
+        +brakeAll(amount)
+        +turnLeftAll()
+        +turnRightAll()
+        +startAll()
+        +stopAll()
+        +turboOnAll()
+        +turboOffAll()
+    }
+
+    class CarController {
+        +gas(percent)
+        +brake(percent)
+        +turnLeft()
+        +turnRight()
+        +startAll()
+        +stopAll()
+        +turboOn()
+        +turboOff()
+    }
+
+    class CarView {
+        -gasPercent
+        -initComponents(title)
+    }
+    class DrawPanel {
+        -carImages
+        -imageFor(car)
+        #paintComponent(g)
+    }
+
+    class CarApplication {
+        main()
+    }
+
+    class JFrame
+    class JPanel
+    class Timer
+
+    Movable <|.. Car
+    Car <|-- Saab95
+    Car <|-- Volvo240
+    Turbo <|.. Saab95
+    JPanel <|-- DrawPanel
+
+    CarModel "1" --> "*" Car : cars
+    DrawPanel "1" --> "1" CarModel : model
+    CarController "1" --> "1" CarModel : model
+    CarView "1" --> "1" CarController : controller
+    CarView "1" --> "1" DrawPanel : drawPanel
+    CarView "1" --> "1" JFrame : frame
+
+    CarModel ..> Turbo : setTurboOn/Off()
+    DrawPanel ..> Car : getX(), getY(), getName()
+    CarApplication ..> CarModel : new, addCar(), simulate()
+    CarApplication ..> Car : setPosition()
+    CarApplication ..> Volvo240 : new
+    CarApplication ..> Saab95 : new
+    CarApplication ..> CarController : new
+    CarApplication ..> DrawPanel : new, repaint()
+    CarApplication ..> CarView : new
+    CarApplication ..> Timer : new, start()

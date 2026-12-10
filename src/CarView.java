@@ -1,76 +1,73 @@
 import javax.swing.*;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 /**
  * This class represents the full view of the MVC pattern of your car simulator.
  * It initializes with being center on the screen and attaching its controller in its state.
  * It communicates with the Controller by calling its methods when an action fires in
  * its components.
- * TODO: Write more actionListeners and wire the rest of the buttons
  **/
 
-public class CarView extends JFrame {
+public class CarView {
     public static final int X = 800;
     public static final int Y = 800;
 
+    private JFrame frame = new JFrame();
+
     // The controller member
-    CarController carC;
+    private CarController controller;
 
-    DrawPanel drawPanel = new DrawPanel(X, Y-240);
+    private DrawPanel drawPanel;
 
-    JPanel controlPanel = new JPanel();
+    private JPanel controlPanel = new JPanel();
 
-    JPanel gasPanel = new JPanel();
-    JSpinner gasSpinner;
-    int gasAmount = 50;
-    JLabel gasLabel = new JLabel("Amount of gas");
+    private JPanel gasPanel = new JPanel();
+    private JSpinner gasSpinner;
+    private int gasPercent = 50;
+    private JLabel gasLabel = new JLabel("Amount of gas");
 
-    JButton gasButton = new JButton("Gas");
-    JButton brakeButton = new JButton("Brake");
-    JButton leftButton = new JButton("← Turn left ←");
-    JButton rightButton = new JButton("→ Turn right →");
-    JButton turboOnButton = new JButton("Saab Turbo on");
-    JButton turboOffButton = new JButton("Saab Turbo off");
+    private JButton gasButton = new JButton("Gas");
+    private JButton brakeButton = new JButton("Brake");
+    private JButton leftButton = new JButton("← Turn left ←");
+    private JButton rightButton = new JButton("→ Turn right →");
+    private JButton turboOnButton = new JButton("Saab Turbo on");
+    private JButton turboOffButton = new JButton("Saab Turbo off");
 
-    JButton startButton = new JButton("Start all cars");
-    JButton stopButton = new JButton("Stop all cars");
+    private JButton startButton = new JButton("Start all cars");
+    private JButton stopButton = new JButton("Stop all cars");
 
     // Constructor
-    public CarView(String framename, CarController cc) {
-        this.carC = cc;
-        initComponents(framename);
+    public CarView(String frameName, CarController controller, DrawPanel drawPanel) {
+        this.controller = controller;
+        this.drawPanel = drawPanel;
+        initComponents(frameName);
     }
 
     // Sets everything in place and fits everything
-    // TODO: Take a good look and make sure you understand (roughly) how these methods and components work
     private void initComponents(String title) {
-        this.setTitle(title);
-        this.setPreferredSize(new Dimension(X,Y));
-        this.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        frame.setTitle(title);
+        frame.setPreferredSize(new Dimension(X, Y));
+        frame.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
 
-        this.add(drawPanel);
+        frame.add(drawPanel);
 
         SpinnerModel spinnerModel =
-                new SpinnerNumberModel(gasAmount, //initial value
+                new SpinnerNumberModel(gasPercent, //initial value
                         0, //min
                         100, //max
                         1);//step
         gasSpinner = new JSpinner(spinnerModel);
         gasSpinner.addChangeListener(e -> {
-                gasAmount = (int) ((JSpinner)e.getSource()).getValue();
+            gasPercent = (int) ((JSpinner) e.getSource()).getValue();
         });
 
         gasPanel.setLayout(new BorderLayout());
         gasPanel.add(gasLabel, BorderLayout.PAGE_START);
         gasPanel.add(gasSpinner, BorderLayout.PAGE_END);
 
-        this.add(gasPanel);
+        frame.add(gasPanel);
 
-        controlPanel.setLayout(new GridLayout(2,4));
+        controlPanel.setLayout(new GridLayout(2, 4));
 
         controlPanel.add(gasButton, 0);
         controlPanel.add(turboOnButton, 1);
@@ -78,37 +75,41 @@ public class CarView extends JFrame {
         controlPanel.add(turboOffButton, 3);
         controlPanel.add(leftButton, 4);
         controlPanel.add(rightButton, 5);
-        controlPanel.setPreferredSize(new Dimension((X/2)+4, 200));
-        this.add(controlPanel);
+        controlPanel.setPreferredSize(new Dimension((X / 2) + 4, 200));
+        frame.add(controlPanel);
         controlPanel.setBackground(Color.CYAN);
 
 
         startButton.setBackground(Color.blue);
         startButton.setForeground(Color.green);
-        startButton.setPreferredSize(new Dimension(X/5-15,200));
-        this.add(startButton);
+        startButton.setPreferredSize(new Dimension(X / 5 - 15, 200));
+        frame.add(startButton);
 
         stopButton.setBackground(Color.red);
         stopButton.setForeground(Color.black);
-        stopButton.setPreferredSize(new Dimension(X/5-15,200));
-        this.add(stopButton);
+        stopButton.setPreferredSize(new Dimension(X / 5 - 15, 200));
+        frame.add(stopButton);
 
-        // This actionListener is for the gas button only
-        // TODO: Create more for each component as necessary
-        gasButton.addActionListener(e -> {
-            carC.gas(gasAmount);
-        });
+        // actionListeners for all buttons
+        gasButton.addActionListener(e -> controller.gas(gasPercent));
+        brakeButton.addActionListener(e -> controller.brake(gasPercent));
+        leftButton.addActionListener(e -> controller.turnLeft());
+        rightButton.addActionListener(e -> controller.turnRight());
+        turboOnButton.addActionListener(e -> controller.turboOn());
+        turboOffButton.addActionListener(e -> controller.turboOff());
+        startButton.addActionListener(e -> controller.startAll());
+        stopButton.addActionListener(e -> controller.stopAll());
 
         // Make the panel layout more compact
-        this.pack();
+        frame.pack();
 
         // Get the screen resolution
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
         // Center the frame
-        this.setLocation(dim.width/2-this.getSize().width/2, dim.height/2-this.getSize().height/2);
+        frame.setLocation(dim.width / 2 - frame.getSize().width / 2, dim.height / 2 - frame.getSize().height / 2);
         // Make the frame visible
-        this.setVisible(true);
+        frame.setVisible(true);
         // Make sure the frame exits when "x" is pressed
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
 }

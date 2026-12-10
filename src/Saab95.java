@@ -1,10 +1,14 @@
-public class Saab95 extends Car {
+public class Saab95 extends Car implements Turbo {
 
     private boolean turboOn;
 
     public Saab95() {
         super(2, 125, "red");
         turboOn = false;
+    }
+
+    public String getName() {
+        return "Saab95";
     }
 
     public void setTurboOn() {
@@ -17,8 +21,8 @@ public class Saab95 extends Car {
 
     protected double speedFactor() {
         if (turboOn) {
-            return enginePower * 0.01 * 1.3;
+            return getEnginePower() * 0.01 * 1.3;
         }
-        return enginePower * 0.01;
+        return getEnginePower() * 0.01;
     }
 }
