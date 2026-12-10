@@ -25,10 +25,11 @@ public abstract class Car implements Movable {
 
     protected abstract double speedFactor();
 
-    private boolean checkInterval(double number){ // checks if number is in the interval 0 - 1
+    private boolean checkInterval(double number) { // checks if number is in the interval 0 - 1
         if (number >= 0 && number <= 1) return true;
         else return false;
     }
+
     public void gas(double amount) {
         if (checkInterval(amount))
             currentSpeed += speedFactor() * amount;
@@ -42,8 +43,13 @@ public abstract class Car implements Movable {
         if (currentSpeed <= 0) currentSpeed = 0; //prevents negative speed
     }
 
-    public int getX() { return x; }
-    public int getY() { return y; }
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
 
     public double getCurrentSpeed() {
         return currentSpeed;
@@ -64,25 +70,32 @@ public abstract class Car implements Movable {
     public void move() {
         switch (direction) {
             case 0:
-                y += (int)currentSpeed;
+                y += (int) currentSpeed;
                 break;
             case 1:
-                x += (int)currentSpeed;
+                x += (int) currentSpeed;
                 break;
             case 2:
-                y -= (int)currentSpeed;
+                y -= (int) currentSpeed;
                 break;
             case 3:
-                x -= (int)currentSpeed;
+                x -= (int) currentSpeed;
                 break;
         }
     }
 
-    public void setPosition(int x, int y) { this.x = x; this.y = y; }
+    public void setPosition(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
 
-    public void stopEngine() { currentSpeed = 0; }
+    public void stopEngine() {
+        currentSpeed = 0;
+    }
 
-    public void startEngine() { currentSpeed = 1; }
+    public void startEngine() {
+        currentSpeed = 1;
+    }
 
     public void turnLeft() {
         direction = (direction + 3) % 4;

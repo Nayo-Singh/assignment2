@@ -22,7 +22,7 @@ public class CarModel {
     private static final int MAX_CARS = 10;
 
     public boolean addCar(Car car) {
-        if (cars.size() >= MAX_CARS || car == null) {
+        if (cars.size() >= MAX_CARS) {
             return false;
         }
 
@@ -32,7 +32,7 @@ public class CarModel {
 
     public void removeCar() {
         if (!cars.isEmpty()) {
-            cars.remove(cars.size() - 1);
+            cars.removeLast();
         }
     }
 

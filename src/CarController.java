@@ -43,7 +43,6 @@ public class CarController {
         model.turboOffAll();
     }
 
-
     public void addRandomCar() {
         Car car;
 
@@ -52,10 +51,6 @@ public class CarController {
         } else {
             car = new Saab95();
         }
-
-        int position = model.getCars().size();
-
-        car.setPosition((position % 4) * 120, (position / 4) * 70);
 
         model.addCar(car);
     }
