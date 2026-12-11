@@ -43,9 +43,19 @@ classDiagram
         +getName()
         #speedFactor()
     }
+
+    class CarFactory {
+        -CarFactory()
+        +createVolvo240()$
+        +createSaab95()$
+        +createRandomCar()$
+    }
+
     class CarModel {
         -width, height
         +addCar(car)
+        +addCarAtRandomPosition(car)
+        +removeCar()
         +getCars()
         +simulate()
         +gasAll(amount)
@@ -59,6 +69,7 @@ classDiagram
     }
 
     class CarController {
+        +start()
         +gas(percent)
         +brake(percent)
         +turnLeft()
@@ -67,14 +78,19 @@ classDiagram
         +stopAll()
         +turboOn()
         +turboOff()
+        +addCar()
+        +removeCar()
     }
 
     class CarView {
         -gasPercent
         -initComponents(title)
+        +render(cars)
     }
     class DrawPanel {
+        -cars
         -carImages
+        +setCars(cars)
         -imageFor(car)
         #paintComponent(g)
     }
@@ -94,19 +110,19 @@ classDiagram
     JPanel <|-- DrawPanel
 
     CarModel "1" --> "*" Car : cars
-    DrawPanel "1" --> "1" CarModel : model
+    DrawPanel "1" --> "*" Car : cars
     CarController "1" --> "1" CarModel : model
+    CarController "1" --> "1" CarView : view
+    CarController "1" --> "1" Timer : timer
     CarView "1" --> "1" CarController : controller
     CarView "1" --> "1" DrawPanel : drawPanel
     CarView "1" --> "1" JFrame : frame
 
+    CarView ..> Car : render(cars)
     CarModel ..> Turbo : setTurboOn/Off()
     DrawPanel ..> Car : getX(), getY(), getName()
-    CarApplication ..> CarModel : new, addCar(), simulate()
-    CarApplication ..> Car : setPosition()
-    CarApplication ..> Volvo240 : new
-    CarApplication ..> Saab95 : new
-    CarApplication ..> CarController : new
-    CarApplication ..> DrawPanel : new, repaint()
-    CarApplication ..> CarView : new
-    CarApplication ..> Timer : new, start()
+    CarController ..> CarFactory : createVolvo240(), createSaab95(), createRandomCar()
+    CarController ..> Car : setPosition()
+    CarApplication ..> CarController : new, start()
+    CarFactory ..> Volvo240 : new
+    CarFactory ..> Saab95 : new
