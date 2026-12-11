@@ -1,3 +1,6 @@
+import javax.swing.Timer;
+import java.util.List;
+
 /*
  * This class represents the Controller part in the MVC pattern.
  * Its responsibilities are to listen to the View and responds in a appropriate manner by
@@ -5,10 +8,32 @@
  */
 
 public class CarController {
-    private CarModel model;
+    // The delay (ms) corresponds to 20 updates/second (hz)
+    private static final int DELAY = 50;
 
-    public CarController(CarModel model) {
-        this.model = model;
+    private CarModel model;
+    private CarView view;
+    private Timer timer;
+
+    public CarController() {
+        model = new CarModel(CarView.WORLD_WIDTH, CarView.WORLD_HEIGHT);
+
+        model.addCar(CarFactory.createVolvo240());
+
+        Car saab = CarFactory.createSaab95();
+        saab.setPosition(0, 100);
+        model.addCar(saab);
+
+        view = new CarView("CarSim 1.0", this);
+        timer = new Timer(DELAY, e -> {
+            model.simulate();
+            view.render(model.getCars());
+        });
+    }
+
+    public void start() {
+        timer.start();
+        view.render(model.getCars());
     }
 
     public void gas(int percent) {
@@ -43,20 +68,11 @@ public class CarController {
         model.turboOffAll();
     }
 
-    public void addRandomCar() {
-        Car car;
-
-        if (Math.random() < 0.5) {
-            car = new Volvo240();
-        } else {
-            car = new Saab95();
-        }
-
-        model.addCarAtRandomPosition(car);
+    public void addCar() {
+        model.addCarAtRandomPosition(CarFactory.createRandomCar());
     }
 
     public void removeCar() {
         model.removeCar();
     }
-
 }
